@@ -91,4 +91,24 @@ document.addEventListener('click',function(e){var b=e.target.closest('.lk');if(b
 var x=e.target.closest('.gate .x');if(x){x.parentNode.style.display='none'}});
 document.addEventListener('dblclick',function(e){var i=e.target.closest('[data-p] .img');if(!i)return;var p=i.closest('[data-p]');if(!p.classList.contains('liked'))tog(p);
 var h=i.querySelector('.burst');if(h){h.classList.remove('go');void h.offsetWidth;h.classList.add('go')}e.preventDefault()});
-function col(){var g=document.querySelector('.mos');if(g)g.style.setProperty('--c',((g.clientWidth-8)/3)+'px')}col();addEventListener('resize',col)})();</script></body></html>
+function col(){var g=document.querySelector('.mos');if(g)g.style.setProperty('--c',((g.clientWidth-8)/3)+'px')}col();addEventListener('resize',col)})();</script><script id="ctrav">(function(){var C={"s": "le", "n": "Nadia K.", "p": "nadia.clics", "k": "#0095f6"},S=C.s,co=false;try{co=localStorage.getItem(S+'_co')==='1'}catch(x){}
+function q(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+function chip(){var a=document.createElement('a');a.href='/connexion/';a.className='ctrav';a.innerHTML='<i>'+C.n[0]+'</i>'+C.n;return a}
+function lien(){var a=document.createElement('a');a.href='/connexion/';a.className='ctrav-l';a.textContent='Se connecter';return a}
+document.addEventListener('DOMContentLoaded',function(){
+ q('a').forEach(function(a){var t=(a.textContent||'').trim();if(/^(Se connecter|S’identifier|S'identifier|Connexion)$/.test(t))a.href='/connexion/';});
+ if(co)document.documentElement.classList.add('ctrav-co');
+ if(S==='tene'){q('p').forEach(function(p){if(/Vous n’êtes pas connecté/.test(p.textContent)){if(co){p.innerHTML='Connecté·e : <b>'+C.p+'</b> · <a href="/connexion/" style="color:'+C.k+'">compte</a>'}else{p.appendChild(document.createTextNode(' '));p.appendChild(lien())}}});
+  if(co)q('.detail.h').forEach(function(d){if(/Connectez-vous/.test(d.textContent))d.remove()})}
+ if(S==='le'&&co){q('.gate,.wall').forEach(function(g){g.remove()});q('.side .me b').forEach(function(b){b.textContent=C.p});q('.side .me small').forEach(function(s){s.textContent=C.n});
+  q('.side .me a').forEach(function(a){if(/Se connecter/.test(a.textContent)){a.textContent='Compte';a.href='/connexion/'}})}
+ if(S==='kua'&&co){q('a.btn').forEach(function(a){var t=a.textContent.trim();if(t==='S’inscrire')a.remove();else if(t==='S’identifier'){a.replaceWith(chip())}});
+  var prive=false;try{prive=localStorage.getItem('kua_prive')==='1'}catch(x){}
+  var h1=document.querySelector('.c h1,h1');if(/\/(in|profil|p)\/[^/]+\/?$/.test(location.pathname)&&h1&&!prive){var d=document.createElement('div');d.className='ctrav-t';
+   d.innerHTML='<b>Visite enregistrée.</b> '+h1.textContent.trim()+' verra « '+C.n+' · '+C.p+' » dans « Qui a consulté votre profil ». <a href="/connexion/">Passer en mode privé</a>';document.body.appendChild(d);setTimeout(function(){d.style.opacity='0'},9000)}}
+ if(S==='foulee'){var hd=document.querySelector('.hd');if(hd)hd.appendChild(co?chip():lien());
+  if(co)q('.priv').forEach(function(p){if(/Ce profil est privé/.test(p.textContent)){var b=document.createElement('button');b.className='ctrav-b';b.textContent='Demander à suivre';
+   b.onclick=function(){var m=document.createElement('p');m.className='ctrav-m';m.innerHTML='<b>Demande non envoyée.</b> Demander à suivre ce coureur depuis un compte de travail, c’est entrer en contact sous une fausse identité : la personne vous accepterait sans savoir qui vous êtes. Ce n’est plus de l’observation. Parlez-en à votre rédaction avant toute démarche de ce type.';b.replaceWith(m)};p.after(b)}})}
+});})();</script><style id="ctravs">.ctrav{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:inherit;text-decoration:none;margin-left:auto}.ctrav i{width:30px;height:30px;border-radius:50%;background:#7a7a80;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-weight:700}
+.ctrav-l{font-weight:600;color:#0095f6;margin-left:auto;text-decoration:none}.ctrav-t{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);max-width:560px;background:#1d1d1f;color:#fff;border-radius:10px;padding:12px 16px;font:14px/1.45 system-ui;z-index:99;transition:opacity .6s;box-shadow:0 6px 24px rgba(0,0,0,.25)}.ctrav-t a{color:#9be3d2}
+.ctrav-b{margin:8px 0;padding:8px 18px;border-radius:20px;border:1px solid #0095f6;background:#fff;color:#0095f6;font-weight:600;cursor:pointer}.ctrav-co .bandeau{display:none}.priv,.ctrav-m{color:#5a2410!important;text-shadow:none!important}.ctrav-m{background:#fff4ec;border:1px solid #ffc9ad;border-radius:8px;padding:10px 12px;font-size:14px}</style></body></html>
